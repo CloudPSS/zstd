@@ -78,7 +78,7 @@ async function main() {
             noFile = false;
             await warmup();
             console.log(
-                '\u001B[2;32mLevel',
+                '\u{1B}[2;32mLevel',
                 'Builtin Compressed'.padEnd(18),
                 'Builtin Comp/Decomp'.padEnd(21),
                 'Compressed'.padEnd(18),
@@ -88,10 +88,10 @@ async function main() {
                 'WASM Comp/Decomp'.padEnd(21),
                 'WASM Worker'.padEnd(21),
                 'WASM Stream'.padEnd(21),
-                '\u001B[0m',
+                '\u{1B}[0m',
             );
         }
-        console.log(`\u001B[1;33mFile: ${file.name} \tRaw: ${pb(file.content.length)}\u001B[0m`);
+        console.log(`\u{1B}[1;33mFile: ${file.name} \tRaw: ${pb(file.content.length)}\u{1B}[0m`);
         for (const level of [-10, -5, -1, 1, 2, 3, 4, 5, 6, 9, 15, 19, 22]) {
             const content = Buffer.from(file.content);
             const [bCompressed, bCompressTime] = time(() =>

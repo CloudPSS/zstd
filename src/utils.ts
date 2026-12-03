@@ -43,7 +43,7 @@ export function coercionInput<const B extends boolean>(
 /** check and clamp compress level */
 export function checkLevel(level: number | undefined): number {
     if (level == null) return DEFAULT_LEVEL;
-    if (typeof level != 'number') throw new Error(`level must be an integer`);
+    if (typeof level != 'number') throw new TypeError(`level must be an integer`);
     if (Number.isNaN(level)) return DEFAULT_LEVEL;
     if (level < MIN_LEVEL) return MIN_LEVEL;
     if (level > MAX_LEVEL) return MAX_LEVEL;

@@ -57,14 +57,14 @@ test('napi & wasm async compress should got same result', async () => {
 });
 
 test('napi async api should run in parallel', async () => {
-    const parallel = Array.from({ length: 16384 }).map(() => napi.compress(new Uint8Array(1024)));
+    const parallel = Array.from({ length: 16384 }, () => napi.compress(new Uint8Array(1024)));
     await expect(Promise.all(parallel)).resolves.toHaveLength(16384);
 }, 20000);
 
 test('wasm async api should run in parallel', async () => {
     wasm.terminate();
     const MAX_WORKERS = availableParallelism() - 1;
-    const parallel = Array.from({ length: 16384 }).map(() => wasm.compress(new Uint8Array(16 * 1024)));
+    const parallel = Array.from({ length: 16384 }, () => wasm.compress(new Uint8Array(16 * 1024)));
     await expect(Promise.all(parallel)).resolves.toHaveLength(16384);
     expect(wasm.workers()).toEqual({ idle: MAX_WORKERS, busy: 0, initializing: 0, total: MAX_WORKERS });
     wasm.terminate();
