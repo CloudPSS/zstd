@@ -94,6 +94,7 @@ jobs:
 
   build-linux:
     needs: build-common
+    # prebuildify-cross 5.1.1 requires Docker API v1.24.
     runs-on: ubuntu-24.04
 
     steps:
@@ -118,6 +119,18 @@ jobs:
         run: pnpm build:gyp-cross -t $(node -v) --tag-libc glibc -i linux-arm64-lts
       - name: Prebuildify arm64 musl
         run: pnpm build:gyp-cross -t $(node -v) --tag-libc musl  -i linux-arm64-musl
+
+      - name: Verify Linux prebuilds
+        run: |
+          for arch in x64 arm64; do
+            for libc in glibc musl; do
+              artifact="prebuilds/linux-${arch}/@cloudpss+zstd.${libc}.node"
+              if [[ ! -s "$artifact" ]]; then
+                echo "::error::Missing Linux prebuild: $artifact"
+                exit 1
+              fi
+            done
+          done
 
       - name: Upload prebuild artifacts
         uses: actions/upload-artifact@v7
