@@ -1,5 +1,6 @@
 configDependencies:
-  '@cloudpss/pnpm-plugin-config': '~4.0.2'
+  '@cloudpss/pnpm-plugin-config': ~4.1.7
 
 allowBuilds:
+  '@parcel/watcher': false
   unrs-resolver: false

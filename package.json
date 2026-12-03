@@ -4,7 +4,7 @@
   "description": "Zstd n-api addon for node.js & wasm for browsers.",
   "author": "OpportunityLiu <opportunity@live.in>",
   "license": "MIT",
-  "packageManager": "pnpm@11.1.3",
+  "packageManager": "pnpm@12.18.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CloudPSS/zstd.git"
@@ -53,7 +53,7 @@
     "test": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --experimental-vm-modules\" node --expose-gc node_modules/jest/bin/jest.js",
     "benchmark": "node --enable-source-maps ./benchmark/index.js",
     "prepare": "husky || echo Failed to initialize husky",
-    "format": "prettier --cache --cache-strategy content --ignore-path .gitignore --write .",
+    "format": "prettier --cache --cache-strategy content --write .",
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint/ --cache-strategy content"
   },
   "prettier": "@cloudpss/prettier-config",
@@ -66,22 +66,22 @@
     "@cloudpss/lint-staged-config": "catalog:",
     "@cloudpss/prettier-config": "catalog:",
     "@cloudpss/tsconfig": "catalog:",
-    "@jest/globals": "^30.4.1",
+    "@jest/globals": "^30.5.2",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.8.0",
-    "jest": "^30.4.2",
+    "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
     "prebuildify": "^6.0.1",
     "prebuildify-cross": "^5.1.1",
-    "pretty-bytes": "^7.1.0",
-    "rimraf": "^6.1.3",
-    "ts-jest": "29.4.9",
-    "type-fest": "^5.6.0",
+    "pretty-bytes": "^7.2.0",
+    "rimraf": "^6.1.4",
+    "ts-jest": "^29.4.15",
+    "type-fest": "^6.0.3",
     "typescript": "^6.0.3",
-    "vite": "^8.0.13"
+    "vite": "^8.4.1"
   },
   "dependencies": {
-    "@cloudpss/worker": "^0.1.11",
-    "node-addon-api": "^8.7.0",
+    "@cloudpss/worker": "^0.1.15",
+    "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4"
   }
 }
