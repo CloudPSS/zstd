@@ -92,7 +92,7 @@ async function main() {
             );
         }
         console.log(`\u{1B}[1;33mFile: ${file.name} \tRaw: ${pb(file.content.length)}\u{1B}[0m`);
-        for (const level of [-10, -5, -1, 1, 2, 3, 4, 5, 6, 9, 15, 19, 22]) {
+        for (const level of [-10, -5, -2, 1, 2, 3, 4, 5, 6, 9, 15, 19, 22]) {
             const content = Buffer.from(file.content);
             const [bCompressed, bCompressTime] = time(() =>
                 zlib.zstdCompressSync(file.content, {
