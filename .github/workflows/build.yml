@@ -124,9 +124,14 @@ jobs:
         run: |
           for arch in x64 arm64; do
             for libc in glibc musl; do
-              artifact="prebuilds/linux-${arch}/@cloudpss+zstd.${libc}.node"
+              prebuild="prebuilds/linux-${arch}/@cloudpss+zstd"
+              artifact="${prebuild}.${libc}.node"
+              # prebuildify-cross enables --tag-armv for ARM64 images.
+              if [[ "$arch" == arm64 && ! -s "$artifact" ]]; then
+                artifact="${prebuild}.armv8.${libc}.node"
+              fi
               if [[ ! -s "$artifact" ]]; then
-                echo "::error::Missing Linux prebuild: $artifact"
+                echo "::error::Missing Linux ${arch} ${libc} prebuild"
                 exit 1
               fi
             done
